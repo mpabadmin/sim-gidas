@@ -1,6 +1,6 @@
 'use strict';
 // ───────── SIM – programėlės eiga: pradžia, monitorius, instruktoriaus pultas, scenarijai, žurnalas, nustatymai ─────────
-const VER = 'v11.12 · 2026-11-13';
+const VER = 'v11.13 · 2026-12-05';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
 const LSg = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -349,9 +349,9 @@ function scTab() {
     if (UI.stema && tms.indexOf(UI.stema) < 0) UI.stema = '';
     const L = A.filter(x => (!UI.stema || x.tema === UI.stema) && (!q || (x.pav + ' ' + x.id + ' ' + x.src + ' ' + (x.tema || '') + ' ' + (x.sal || '') + ' ' + (x.aprasas || '')).toLowerCase().includes(q)));
     h += `<input class="inp" id="scq" placeholder="Paieška (pvz. šokas, m12, kraujavimas)" value="${esc(scenQ)}" autocomplete="off" aria-label="Scenarijų paieška">`;
-    h += '<div class="chips mt">' + [['', 'Visi'], ['SIM', 'SIM'], ['ETC', 'ETC'], ['March', 'March']].map(([k, t]) => chip('sc-src', k, UI.ssrc === k, t)).join('') + '</div>';
+    h += '<div class="chips mt">' + [['', 'Visi'], ['SIM', 'SIM'], ['ETC', 'Role 1'], ['March', 'March']].map(([k, t]) => chip('sc-src', k, UI.ssrc === k, t)).join('') + '</div>';
     if (tms.length > 1 && tms.length <= 16) h += '<div class="chips mt">' + chip('sc-tema', '', !UI.stema, 'Visos temos') + tms.sort().map(t => chip('sc-tema', t, UI.stema === t, esc(TM[t] || t))).join('') + '</div>';
-    const grp = [['SIM', 'Monitoriaus scenarijai'], ['ETC', 'ETC gido scenarijai'], ['March', 'March gido scenarijai']];
+    const grp = [['SIM', 'Monitoriaus scenarijai'], ['ETC', 'Role 1 gido scenarijai'], ['March', 'March gido scenarijai']];
     grp.forEach(([src, t]) => { const a = L.filter(x => x.src === src); if (a.length) h += `<h3>${t} (${a.length})</h3>` + a.map(x => `<button class="row" data-act="sc-pick" data-k="${esc(x.src + '|' + x.id)}"><span>${esc(x.pav)}<small>${esc(x.src === 'SIM' ? [x.st.length + ' ' + plural(x.st.length, 'etapas', 'etapai', 'etapų'), x.tema && x.tema !== '–' ? x.tema : '', x.sal].filter(Boolean).join(' · ') : x.id + (x.tema ? ' · ' + x.tema : '') + (x.lygis ? ' · ' + x.lygis : '') + ' · ' + x.st.length + ' ' + plural(x.st.length, 'klausimas', 'klausimai', 'klausimų'))}</small></span><i>›</i></button>`).join(''); });
     if (!L.length) h += '<p class="muted">Nieko nerasta.</p>';
     h += '<div class="acts"><button class="btn" data-act="sc-close">Uždaryti sąrašą</button></div>';
@@ -517,7 +517,7 @@ function home() {
 // kitos 1040 medkuopos programėlės (Apie ir Nustatymai)
 function otherApps() {
   const a = (u, t, d) => `<a class="row oapp" href="${u}" target="_blank" rel="noopener"><span>${t}<small>${d}</small></span><i aria-hidden="true">↗</i></a>`;
-  return '<div class="oapps"><p class="lbl">Kitos programėlės</p>' + a('https://etc.1040medkuopa.lt', 'ETC gidas', 'Ligoninės traumos komandai') + a('https://march.1040medkuopa.lt', 'March gidas', 'MARCH-PAWS – pagalba lauke ir evakuacijoje') +
+  return '<div class="oapps"><p class="lbl">Kitos programėlės</p>' + a('https://role.1040medkuopa.lt', 'Role 1 gidas', 'Traumos komanda Role 1 punkte') + a('https://march.1040medkuopa.lt', 'March gidas', 'MARCH-PAWS – pagalba lauke ir evakuacijoje') +
     a('https://pcc.1040medkuopa.lt', 'PCC gidas', 'Ilgalaikė sužeistojo priežiūra lauke') + a('https://apps.1040medkuopa.lt', 'Visos programėlės', 'apps.1040medkuopa.lt – aprašymai ir įdiegimas') + '</div>';
 }
 function settingsPage() {

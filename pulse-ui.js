@@ -168,7 +168,7 @@ const apxB = (key, full) => { const t = LOCAL ? '' : PCAT.apx(key); return t ? (
     let h = '<div class="pxw pxwiz"><div class="pxsteps2">' + steps.map((x, i) => `<button class="${st === i + 1 ? 'on' : st > i + 1 ? 'done' : ''}" data-act="px" data-k="wz" data-x="${i + 1}" aria-label="${x[1]}"${SC0 && i > 0 && i < 4 ? ' disabled title="Nustatyta scenarijuje"' : ''}>${ic(x[0])}<small class="wl">${x[1]}</small><small class="ws" aria-hidden="true">${x[2]}</small></button>`).join('') + '</div>';
     if (st === 1) {
       h += '<h2 class="pxq2">Kur vyksta?</h2><div class="pxbig2">' +
-        [['medevac', 'heli', 'MEDEVAC', 'MARCH gidas · transportas'], ['role1', 'tent', 'Role 1', 'ETC gidas · medicinos punktas']].map(o => `<button class="pxbigc${!SC0 && SU.set === o[0] ? ' on' : ''}" data-act="px" data-k="wz-set" data-x="${o[0]}">${ic(o[1], 'xl')}<b>${o[2]}</b><small>${o[3]}</small></button>`).join('') + '</div>';
+        [['medevac', 'heli', 'MEDEVAC', 'MARCH gidas · transportas'], ['role1', 'tent', 'Role 1', 'Role 1 gidas · medicinos punktas']].map(o => `<button class="pxbigc${!SC0 && SU.set === o[0] ? ' on' : ''}" data-act="px" data-k="wz-set" data-x="${o[0]}">${ic(o[1], 'xl')}<b>${o[2]}</b><small>${o[3]}</small></button>`).join('') + '</div>';
       h += `<p class="pxlbl">${ic('heli')} Paruošti scenarijai: MEDEVAC → Role 1</p><div class="pxscl">` + PSCEN.LIST.map(o => `<button class="pxrow pxscn${SU.scen === o.id ? ' on' : ''}" data-act="px" data-k="su-scen" data-x="${o.id}" aria-pressed="${SU.scen === o.id}">${ic(SCIC[o.id] || 'heart')}<span><b>${E(o.n)}</b><small>${E(o.d)}</small></span></button>`).join('') + '</div>';
       if (SC0) {
         const MD = [['chain', 'Visa grandinė', 'MEDEVAC ' + PSCEN.mm(SC0.start.medevac) + ' → MIST → Role 1 → ATMISTER'], ['medevac', 'Tik MEDEVAC', 'baigiasi nusileidimu ir MIST'], ['role1', 'Tik Role 1', 'atvežamas ' + PSCEN.mm(SC0.role1At) + ' – MEDEVAC dalis atkartojama pagal pasirinktą baigtį']];
@@ -286,7 +286,7 @@ const apxB = (key, full) => { const t = LOCAL ? '' : PCAT.apx(key); return t ? (
         (cm && cmOpen ? `<div class="pxcw"><p>Galimos priežastys:</p><ul>${cm.why.map(x => '<li>' + E(x) + '</li>').join('')}</ul>${cm.todo.length ? '<p>Ką daryti:</p><ul>' + cm.todo.map(x => '<li>' + E(x) + '</li>').join('') + '</ul>' : ''}<small>Užuomina pagal modelį ir pažymėtus veiksmus – ne diagnozė.</small></div>` : '') + '</div>';
     }
     if (sc.ph === 'handover' && sc.set === 'medevac') h += `<div class="pxalert hand"><b>${ic('heli')} Nusileidimas – MIST</b>${btn('xferask', null, ic('tent') + ' Perduoti į Role 1', 'pxalertgo')}</div>`;
-    h += `<p class="pxlbl">${ic('bolt')} Dabar svarbiausia · ${sc.set === 'role1' ? 'ETC' : 'MARCH'}</p>`;
+    h += `<p class="pxlbl">${ic('bolt')} Dabar svarbiausia · ${sc.set === 'role1' ? 'Role 1' : 'MARCH'}</p>`;
     const LL = sc.set === 'role1' ? { M: 'c', R: 'B', H: 'E', P: 'E' } : {};
     const shownTop = top && top.lvl === 'crit' ? top : null;
     h += ADV.length ? ADV.map((a, i) => a === shownTop ? '' : `<button class="pxadv ${a.lvl}" data-act="px" data-k="adv" data-x="${i}"><span class="pxL">${E(LL[a.L] || a.L)}</span><span class="pxadvt"><b>${E(a.n)}</b><small>${E(a.why)}</small></span><i>›</i></button>`).join('') : '<p class="muted">Skubių veiksmų pagal rodiklius nėra – stebėkite, vertinkite pakartotinai.</p>';
@@ -501,7 +501,7 @@ const apxB = (key, full) => { const t = LOCAL ? '' : PCAT.apx(key); return t ? (
       : c === 'rosc' ? (arrOn ? '' : 'širdis nesustojusi') : c === 'vf' || c === 'asys' ? (sc.arrest === c ? 'jau sukelta' : '') : '';
     const eb = (e, cls, k) => { const pl = pend(P, e[1]), no = pl == null ? why(e[0]) : ''; return `<button class="pxeb${cls ? ' ' + cls : ''}${pl != null ? ' pend' : ''}${no ? ' dim' : ''}" data-act="px" data-k="${k || 'ev'}" data-x="${e[0]}"${pl != null || no ? ' disabled' : ''}${no ? ` title="${E(no)}"` : ''}>${ic(EVIC[e[0]] || 'zap')}<b>${E(e[1].replace('…', ''))}</b><small>${pl != null ? '⏳ ' + pl + ' s' : E(no || EVFX[e[0]] || '')}</small></button>`; };
     let h = '';
-    if (sc.set === 'medevac' && RUN.indexOf(P.st) >= 0) h += `<button class="pxbigc row xfer" data-act="px" data-k="xferask">${ic('tent', 'xl')}<span><b>Perduoti į Role 1</b><small>nusileidimas, MIST, toliau – ETC gidas</small></span></button>`;
+    if (sc.set === 'medevac' && RUN.indexOf(P.st) >= 0) h += `<button class="pxbigc row xfer" data-act="px" data-k="xferask">${ic('tent', 'xl')}<span><b>Perduoti į Role 1</b><small>nusileidimas, MIST, toliau – Role 1 gidas</small></span></button>`;
     const grp = (g, ttl, icn) => { const X = L.filter(e => arr.indexOf(e[0]) < 0 && e[0] !== 'land' && EVG[e[2]] === g); return X.length ? `<p class="pxlbl">${ic(icn)} ${ttl}</p><div class="pxevg">` + X.map(e => eb(e)).join('') + '</div>' : ''; };
     h += grp('cl', 'Klinika – būklės pokyčiai', 'heart') + grp('eq', 'Įranga ir aplinka – monitorius, linijos', 'wave');
     h += `<p class="pxlbl">${ic('heart')} Širdies sustojimas</p><div class="pxevg">` + L.filter(e => arr.indexOf(e[0]) >= 0).map(e => eb(e, e[0] === 'rosc' ? 'grn' : 'red', e[0] === 'rosc' ? 'ev' : 'arrask')).join('') + '</div>';
@@ -728,7 +728,7 @@ const apxB = (key, full) => { const t = LOCAL ? '' : PCAT.apx(key); return t ? (
       foot = btn('sh-x', null, 'Atšaukti', 'pxb') + btn('cf-ok', null, ar ? 'Sukelti' : ic('stop') + ' Baigti', 'pxgo sm red');
     } else if (sheet.kind === 'xfer') {
       title = 'Perduoti į Role 1';
-      body = [['skip', 'clock', 'Pervežimas +3 min'], ['reprobe', 'wave', 'Jutikliai prijungiami iš naujo'], ['team2', 'user', 'Kita komanda']].map(o => `<button class="pxrow" data-act="px" data-k="xf-t" data-x="${o[0]}">${ic(o[1])}<span><b>${o[2]}</b></span><i>${sheet[o[0]] ? ic('check') : '–'}</i></button>`).join('') + '<p class="muted">Toliau – ETC gidas, kraujo bankas 6 vnt., tikslas sAKS ≈ 100 (90–110) gaivinant krauju, GST – ≥ 110. Jutikliai prijungiami iš naujo – komanda pažymi „Jutikliai prijungti“ monitoriaus „＋ Gydymas“.</p>';
+      body = [['skip', 'clock', 'Pervežimas +3 min'], ['reprobe', 'wave', 'Jutikliai prijungiami iš naujo'], ['team2', 'user', 'Kita komanda']].map(o => `<button class="pxrow" data-act="px" data-k="xf-t" data-x="${o[0]}">${ic(o[1])}<span><b>${o[2]}</b></span><i>${sheet[o[0]] ? ic('check') : '–'}</i></button>`).join('') + '<p class="muted">Toliau – Role 1 gidas, kraujo bankas 6 vnt., tikslas sAKS ≈ 100 (90–110) gaivinant krauju, GST – ≥ 110. Jutikliai prijungiami iš naujo – komanda pažymi „Jutikliai prijungti“ monitoriaus „＋ Gydymas“.</p>';
       foot = btn('sh-x', null, 'Atšaukti', 'pxb') + btn('xf-ok', null, ic('tent') + ' Perduoti', 'pxgo sm');
     } else if (sheet.kind === 'team') {
       title = 'Gydymas (komanda)';
