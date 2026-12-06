@@ -3,7 +3,7 @@ const PCAT = (() => {
   // aplinka: trukmių koeficientas, kas prieinama
   const SETTINGS = {
     medevac: { n: 'MEDEVAC', d: 'Evakuacija transporte – procedūros ir vaistai pagal MARCH gidą; ribotos priemonės, triukšmas, vibracija, perdavimas atvykus', src: 'MARCH', no: ['tube', 'htube', 'hbleed', 'ett', 'fthor', 'pcd', 'ett_g'], blood: 2 },
-    role1: { n: 'Role 1', d: 'Bataliono medicinos punktas – procedūros ir vaistai pagal ETC gidą; kraujas, RSI, krūtinės drenas', src: 'ETC', no: [], blood: 6 }
+    role1: { n: 'Role 1', d: 'Bataliono medicinos punktas – procedūros ir vaistai pagal Role 1 gidą; kraujas, RSI, krūtinės drenas', src: 'ETC', no: [], blood: 6 }
   };
   const PATIENTS = [
     ['Soldier@0s.json', 'Karys (vyras)', '~25 m., 80 kg – numatytasis'],

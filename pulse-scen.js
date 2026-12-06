@@ -262,7 +262,7 @@ const PSCEN = (() => {
     mech: 'ied', mechN: 'SSU pėsčiųjų patrulyje', temp0: 36.6,
     pat: { state: 'Soldier@0s.json', name: 'Vilkas 2-1', age: 25, kg: 80, allergy: '', sex: 'M' },
     brief: 'Pėsčiųjų patrulis, sprogstamasis užtaisas (SSU) 0:00. CLS uždėjo turniketą ant dešinės šlaunies 0:02, laikas užrašytas. IV, TXA, analgetikų nėra. MEDEVAC perima 0:25 nusileidimo aikštelėje, skrydis ~25 min į Role 1.',
-    brief1: 'Į Role 1 atvežamas sužeistasis po MEDEVAC (sraigtasparniu, ~25 min). SSU pėsčiųjų patrulyje 0:00. MEDEVAC komanda perduos MIST – patikrinkite, kas padaryta. Kraujo bankas 6 vnt., procedūros ir vaistai pagal ETC gidą.',
+    brief1: 'Į Role 1 atvežamas sužeistasis po MEDEVAC (sraigtasparniu, ~25 min). SSU pėsčiųjų patrulyje 0:00. MEDEVAC komanda perduos MIST – patikrinkite, kas padaryta. Kraujo bankas 6 vnt., procedūros ir vaistai pagal Role 1 gidą.',
     inj: [
       { key: 'amp', k: 'bleed', loc: 'RightLeg', sev: 1, lbl: 'Dešinės blauzdos trauminė amputacija', note: 'CLS turniketas per laisvai – kelmas sunkiasi', a: [{ k: 'hem', cmp: 'RightLeg', sev: 1 }] },
       { key: 'thigh', k: 'bleed', loc: 'LeftLeg', sev: 0.45, lbl: 'Kairės šlaunies skeveldros žaizda', note: 'nepastebėta – tamsios, permirkusios kelnės (randama kraujo paieška)' },
